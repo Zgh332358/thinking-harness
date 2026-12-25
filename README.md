@@ -20,16 +20,9 @@
 
 ## Watch the 41-second product film
 
-<p align="center">
-  <a href="docs/promo/thinking-harness-promo-1080p.mp4">
-    <img src="docs/promo/thinking-harness-promo-poster.jpg" alt="Watch the 41-second Thinking Harness product film" width="100%" />
-  </a>
-</p>
+https://github.com/user-attachments/assets/6cfb44f3-97ed-4d0c-8832-222dcaa28cbd
 
-<p align="center">
-  <a href="docs/promo/thinking-harness-promo-1080p.mp4"><strong>▶ Play the film</strong></a><br />
-  <sub>1080p MP4 · 41 seconds · Chinese on-screen text · ambient soundtrack</sub>
-</p>
+_1080p MP4 · 41 seconds · Chinese on-screen text · ambient soundtrack · [Download the video](docs/promo/thinking-harness-promo-1080p.mp4)_
 
 <details>
 <summary><strong>Chapters</strong></summary>
@@ -194,7 +187,7 @@ thinking-harness/
 │   ├── innovation-discovery-frameworks/   # Top-down reality-driven discovery & 9-block BMC playbook
 │   └── engineering-judgment-frameworks/   # Senior engineering architecture & ADR playbook
 └── docs/
-    ├── promo/                             # 41-second product film and poster
+    ├── promo/                             # 41-second product film
     └── screenshots/                       # UI showcase captures
 ```
 

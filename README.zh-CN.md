@@ -20,16 +20,9 @@
 
 ## 观看 41 秒宣传片
 
-<p align="center">
-  <a href="docs/promo/thinking-harness-promo-1080p.mp4">
-    <img src="docs/promo/thinking-harness-promo-poster.jpg" alt="观看 41 秒 Thinking Harness 宣传片" width="100%" />
-  </a>
-</p>
+https://github.com/user-attachments/assets/6cfb44f3-97ed-4d0c-8832-222dcaa28cbd
 
-<p align="center">
-  <a href="docs/promo/thinking-harness-promo-1080p.mp4"><strong>▶ 播放宣传片</strong></a><br />
-  <sub>1080p MP4 · 41 秒 · 中文画面 · 环境配乐</sub>
-</p>
+_1080p MP4 · 41 秒 · 中文画面 · 环境配乐 · [下载视频](docs/promo/thinking-harness-promo-1080p.mp4)_
 
 <details>
 <summary><strong>章节导航</strong></summary>
@@ -185,7 +178,7 @@ thinking-harness/
 │   ├── innovation-discovery-frameworks/   # 自上而下现实驱动发现与 9 格 BMC 手册
 │   └── engineering-judgment-frameworks/   # 资深工程架构与 ADR 手册
 └── docs/
-    ├── promo/                             # 41 秒宣传片与封面
+    ├── promo/                             # 41 秒宣传片
     └── screenshots/                       # 界面截图
 ```
 
