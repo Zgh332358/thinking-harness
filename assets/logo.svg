@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="th-grad" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <!-- 10%+ safe margin baked in (content inside 16..112) -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#th-grad)"/>
+  <!-- Connected stage flow / architecture nodes -->
+  <path d="M40 44 H88 M40 44 V82 M64 44 V66 M64 66 H88 M88 66 V84" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92"/>
+  <circle cx="40" cy="44" r="9" fill="#FFFFFF"/>
+  <circle cx="88" cy="44" r="8" fill="#D1FAE5" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="40" cy="84" r="8" fill="#DBEAFE" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="88" cy="84" r="10" fill="#FDE68A" stroke="#FFFFFF" stroke-width="3.5"/>
+</svg>

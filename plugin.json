@@ -1,0 +1,13 @@
+{
+  "name": "thinking-harness",
+  "displayName": "Thinking Harness · 思维导航仪",
+  "version": "0.3.0",
+  "description": "Dual-track visual thinking harness with a right-side floating interactive canvas: (1) Reality-driven top-down innovation discovery & 9-block business model mapping (funnel, pivot, tradeoff, bmc, flowchart — Research Partner mode) and (2) Engineering architecture & technical decision-making (criteria, tradeoff, architecture, flowchart, tree), with cross-stage causal bridges, dynamic unlocking, non-blocking AI assumptions, and human-in-control choices.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开思维导航仪，从世界观和真实证据出发，带我一步步推导一个创新机会并拼出通用模式地图",
+    "用思维导航仪的「通用模式地图」九宫格，带我拆解一个产品的商业闭环（重点看钱怎么进、钱怎么出）",
+    "打开思维导航仪，帮我从零梳理一个复杂系统的实现标准与技术架构",
+    "用思维导航仪，帮我针对一个关键技术方案做路线对比与取舍决策"
+  ]
+}
