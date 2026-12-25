@@ -18,6 +18,37 @@
 
 ---
 
+## 观看 41 秒宣传片
+
+<p align="center">
+  <a href="docs/promo/thinking-harness-promo-1080p.mp4">
+    <img src="docs/promo/thinking-harness-promo-poster.jpg" alt="观看 41 秒 Thinking Harness 宣传片" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="docs/promo/thinking-harness-promo-1080p.mp4"><strong>▶ 播放宣传片</strong></a><br />
+  <sub>1080p MP4 · 41 秒 · 中文画面 · 环境配乐</sub>
+</p>
+
+<details>
+<summary><strong>章节导航</strong></summary>
+
+| 时间 | 场景 |
+| :--- | :--- |
+| 0:00 | 痛点开场：好思考，不该淹没在长对话里 |
+| 0:05 | 双轨欢迎页 |
+| 0:09 | 现实证据漏斗 |
+| 0:16 | 悬浮毛玻璃检视器 |
+| 0:21 | 矛盾滑块与范式跃迁 |
+| 0:28 | 九宫格悬停因果流向 |
+| 0:33 | 深色 OLED 现金流视角 |
+| 0:37 | 收尾 |
+
+</details>
+
+---
+
 ## 界面预览
 
 <table>
@@ -126,6 +157,45 @@ npm install --omit=dev
 npm install
 npm run build:ui   # 将 ui/src/* 与样式重新打包为离线单文件 dist/app.html
 ```
+
+## 仓库结构
+
+```text
+thinking-harness/
+├── README.md                              # 英文文档（默认）
+├── README.zh-CN.md                        # 简体中文文档
+├── plugin.json                            # 插件清单、元数据与推荐提示词
+├── mcp_config.json                        # Stdio MCP 服务入口（${PLUGIN_ROOT}、${PLUGIN_DATA}）
+├── package.json                           # 脚本与依赖
+├── assets/logo.svg                        # 插件图标
+├── rules/AGENTS.md                        # 自动双轨路由与思考主权规则
+├── server/
+│   ├── index.mjs                          # MCP 服务器、工具（harness_canvas、harness_get_state、仅 App 工具）
+│   └── schema.mjs                         # 工作区与 8 类图表规范化器 + 模式推断
+├── ui/
+│   ├── build.mjs                          # 单文件 HTML 打包与语法校验（esbuild）
+│   ├── template.html                      # 离线 CSP 兼容 MCP App 外壳
+│   └── src/
+│       ├── main.js                        # 状态机、MCP Apps SDK 桥接、键盘与弹簧动效
+│       ├── renderers.js                   # 8 套可视化引擎 + 缝隙路由 SVG 矢量连线
+│       └── styles.css                     # Apple HIG 浅/深色 token、Liquid Glass 与动画
+├── dist/app.html                          # 预构建的自包含 MCP App UI 包
+├── skills/
+│   ├── visual-thinking-harness/           # 双轨可视化引导核心协议
+│   ├── innovation-discovery-frameworks/   # 自上而下现实驱动发现与 9 格 BMC 手册
+│   └── engineering-judgment-frameworks/   # 资深工程架构与 ADR 手册
+└── docs/
+    ├── promo/                             # 41 秒宣传片与封面
+    └── screenshots/                       # 界面截图
+```
+
+## MCP 工具参考
+
+| 工具 | 可见性 | 用途 |
+| :--- | :--- | :--- |
+| `harness_canvas` | 模型 + App | 在 `mode: "discovery"` 或 `"engineering"` 下初始化（`upsert`）工作区、局部更新阶段（`patch_stage`）、记录 ADR 并解锁下一阶段（`advance_decision`）、打开（`open`）或删除（`delete`）工作区。 |
+| `harness_get_state` | 模型 | 读取持久化的工作区状态、用户笔记、暂定假设与决策，不触发重绘。 |
+| `harness_app_*` | 仅 App | 为工作区切换、阶段选择、个人节点笔记与假设确认提供即时本地持久化。 |
 
 ---
 
