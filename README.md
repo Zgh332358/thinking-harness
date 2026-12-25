@@ -137,7 +137,7 @@ Thinking Harness supports two independent tracks that never bleed into one anoth
 
 ### Prerequisites
 - **Node.js 18+**
-- **Antigravity** (or any MCP host supporting the SEP-1865 MCP Apps extension)
+- **Antigravity** for the full, ready-to-use plugin experience. Other harnesses require host-specific setup; see [Compatibility with other harnesses](#compatibility-with-other-harnesses).
 
 ### Install as an Antigravity Plugin
 
@@ -152,6 +152,31 @@ npm install --omit=dev
 
 > **Windows PowerShell path**: `%USERPROFILE%\.gemini\config\plugins\thinking-harness`  
 > Once installed, open the side pane `+` menu → **思维导航仪** (or mention **Thinking Harness / 思维导航仪** in chat).
+
+### Compatibility with other harnesses
+
+**Antigravity is the primary target.** The stdio MCP server uses the standard MCP protocol and the UI uses standard MCP Apps, but other harnesses are not drop-in compatible: the full interactive canvas also requires **MCP Apps (SEP-1865)** support in the host. Antigravity-specific manifests, entry points, rules, and skills also need host-specific adaptation.
+
+| Harness capability | What you get |
+| :--- | :--- |
+| Antigravity | Full plugin experience: packaged install, rules/skills, side-pane and full-page canvas |
+| Another MCP Apps (SEP-1865) host | Core MCP server + UI can be reused after manual registration/adaptation; not verified across hosts |
+| Ordinary MCP tools/resources only | Tool calls may work; no interactive canvas |
+| No MCP support | Needs a native adapter |
+
+See the [full compatibility notes](docs/COMPATIBILITY.md) for details and the current known-host snapshot. To let the model inside your harness check its own plugin mechanism and make the smallest adaptation, paste this prompt:
+
+```text
+Please install and adapt https://github.com/Zgh332358/thinking-harness for this harness.
+
+This repository is packaged as an Antigravity plugin. Its core is the stdio MCP server in server/index.mjs; its UI is dist/app.html (MCP App resource: ui://thinking-harness/app.html). Read the repository's compatibility notes first, then inspect this harness's version, plugin/MCP setup, and MCP Apps (SEP-1865) support.
+
+- If MCP Apps is supported: register the MCP server using this harness's native configuration format, use a separate writable data directory, and surface the UI (side pane first, otherwise the main panel).
+- If only ordinary MCP tools are supported: connect harness_canvas, harness_get_state, and related tools; explain that the interactive canvas is unavailable, and do not claim full compatibility.
+- If MCP Apps or UI embedding is unavailable: reuse the existing server/schema/UI and build the smallest native adapter you can. If that is not practical, tell me exactly what is missing.
+
+Do not rewrite the existing server or diagram logic; limit changes to the adapter and leave unrelated configuration alone. When done, verify the MCP connection, tool calls, and UI loading, and report what changed, how to open it, and remaining limitations.
+```
 
 ### Developing & Rebuilding the UI
 
@@ -187,6 +212,8 @@ thinking-harness/
 │   ├── innovation-discovery-frameworks/   # Top-down reality-driven discovery & 9-block BMC playbook
 │   └── engineering-judgment-frameworks/   # Senior engineering architecture & ADR playbook
 └── docs/
+    ├── COMPATIBILITY.md                   # Compatibility notes and install prompt
+    ├── COMPATIBILITY.zh-CN.md             # Chinese compatibility notes
     ├── promo/                             # 41-second product film
     └── screenshots/                       # UI showcase captures
 ```

@@ -122,7 +122,7 @@ _1080p MP4 · 41 秒 · 中文画面 · 环境配乐 · [下载视频](docs/prom
 
 ### 环境要求
 - **Node.js 18+**
-- **Antigravity**（或支持 SEP-1865 MCP Apps 协议的客户端）
+- **Antigravity**：完整体验的首选宿主。其他 harness 需要各自适配，请见[其他 harness 兼容性](#其他-harness-兼容性)。
 
 ### 安装步骤
 
@@ -143,6 +143,31 @@ npm install --omit=dev
 - *「打开思维导航仪，从世界观和真实证据出发，带我一步步推导一个创新机会并拼出通用模式地图」*
 - *「用思维导航仪的通用模式地图九宫格，带我拆解一个产品的商业闭环」*
 - *「打开思维导航仪，帮我从零梳理一个复杂系统的实现标准与技术架构」*
+
+### 其他 harness 兼容性
+
+**Antigravity 是首要目标。** stdio MCP 服务使用标准 MCP 协议，界面使用标准 MCP Apps，但其他 harness 不能直接照搬：要显示完整交互画布，宿主还必须支持 **MCP Apps（SEP-1865）**。Antigravity 专用的清单、入口、规则和技能也需要按宿主方式适配。
+
+| 宿主能力 | 可用程度 |
+| :--- | :--- |
+| Antigravity | 完整插件体验：插件化安装、规则/技能、侧栏与全页画布 |
+| 其他支持 MCP Apps（SEP-1865）的宿主 | 手动注册/适配后可复用标准 MCP 服务和 UI；尚未做跨宿主验证 |
+| 仅支持普通 MCP 工具/资源 | 工具调用可能可用；没有交互画布 |
+| 不支持 MCP | 需要原生适配 |
+
+完整说明和当前已知宿主情况见[兼容性文档](docs/COMPATIBILITY.zh-CN.md)。要让当前 harness 里的模型自己检查插件机制并做最小适配，把这段提示词直接发给它：
+
+```text
+请把 https://github.com/Zgh332358/thinking-harness 安装并适配到当前 harness。
+
+这个仓库原本按 Antigravity 插件打包，核心是 server/index.mjs 的 stdio MCP 服务，界面是 dist/app.html（MCP App 资源：ui://thinking-harness/app.html）。请先阅读仓库里的兼容性说明，再检查当前 harness 的版本、插件/MCP 配置方式，以及是否支持 MCP Apps（SEP-1865）。
+
+- 支持 MCP Apps：按当前 harness 的原生配置格式接入 MCP 服务，使用独立可写的数据目录，并显示这个界面（优先侧栏，其次主面板）。
+- 只支持普通 MCP 工具：接入 harness_canvas、harness_get_state 及相关工具，并说明交互画布不可用；不要声称完整兼容。
+- 没有 MCP Apps 或无法嵌入界面：复用现有 server/schema/UI，做最小的原生适配；做不到就明确告诉我缺少什么。
+
+不要重写现有服务端或图表逻辑；改动仅限适配层，不要动无关配置。完成后请验证 MCP 连接、工具调用和界面加载，并告诉我改了什么、如何打开、还有哪些限制。
+```
 
 ### 二次开发与重新构建 UI
 
@@ -178,6 +203,8 @@ thinking-harness/
 │   ├── innovation-discovery-frameworks/   # 自上而下现实驱动发现与 9 格 BMC 手册
 │   └── engineering-judgment-frameworks/   # 资深工程架构与 ADR 手册
 └── docs/
+    ├── COMPATIBILITY.md                   # 兼容性说明（英文）
+    ├── COMPATIBILITY.zh-CN.md             # 兼容性说明（中文）
     ├── promo/                             # 41 秒宣传片
     └── screenshots/                       # 界面截图
 ```
